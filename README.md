@@ -1,1 +1,8 @@
 # Gra-ewolucyjna
+
+Projektem jest edukacyjna gra komputerowa oparta na symulacji ewolucji organizmów poprzez kontrolę oraz projektowanie środowiska. 
+Celem gry będzie tworzenie planszy w celu doprowadzenia organizmów do zadanych parametrów ewolucyjnych.
+Gra będzie opierała się na przechodzeniu poziomów, jednak z potencjalnymi możliwościami gry losowej oraz własnego tworzenia poziomów.
+
+Podstawowy styl programowania będzie obiektowy.
+
