@@ -15,6 +15,13 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    - name: Checkout GoogleTest
+      uses: actions/checkout@v4
+      with:
+        repository: google/googletest
+        ref: v1.16.0
+        path: googletest-master
+          
     - name: Configure CMake
       run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 
