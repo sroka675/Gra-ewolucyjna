@@ -35,7 +35,7 @@ jobs:
           }
 
       - name: Configure CMake
-        run: cmake -S . -B build -A x64
+        run: cmake -S project -B build -A x64
 
       - name: Build project
         run: cmake --build build --config Release --parallel
