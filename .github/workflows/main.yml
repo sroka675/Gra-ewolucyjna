@@ -44,7 +44,7 @@ jobs:
 
           New-Item -ItemType Directory -Force -Path dist
 
-          Copy-Item "build/Release/myapp.exe" "dist/"
+          Copy-Item "build/Release/myapp_debug.exe" "dist/myapp.exe"
 
           Compress-Archive `
             -Path "dist/myapp.exe" `
