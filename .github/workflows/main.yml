@@ -17,6 +17,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Checkout GoogleTest
+        uses: actions/checkout@v4
+        with:
+          repository: google/googletest
+          ref: v1.16.0
+          path: googletest-master
+          
       - name: Validate version tag
         shell: pwsh
         run: |
