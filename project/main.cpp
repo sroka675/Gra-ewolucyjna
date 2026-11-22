@@ -5,5 +5,5 @@
 int main() {
     return EXIT_SUCCESS;
 //rozwiązanie tymczasowe, program nie robi nic
-//edytowane będzie gdy będzie dodawana funkcjonalność
+//edytowane będzie gdy będzie dodawana funkcjonalność 
 }
