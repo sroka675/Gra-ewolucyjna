@@ -6,3 +6,7 @@ Gra będzie opierała się na przechodzeniu poziomów, jednak z potencjalnymi mo
 
 Podstawowy styl programowania będzie obiektowy.
 
+__________________________________________________________________________________________________________________________
+Rejestr użycia LLM:
+
+ChatGPT   ||||   utworzenie plików .yml   ||||  Weryfikacja manualna i wprowadzenie korekt
