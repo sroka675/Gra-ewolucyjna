@@ -50,6 +50,7 @@ if(EXISTS ${PROJECT_SOURCE_DIR}/test)
     # Znajdź źródła googletest względem projektu (obsługiwane są typowe
     # położenia), a następnie przekonwertuj ścieżkę na absolutną.
     set(GTEST_SEARCH_PATHS
+        "${PROJECT_SOURCE_DIR}/googletest-master"
         "${PROJECT_SOURCE_DIR}/../googletest-master"
         )
 
