@@ -1,5 +1,71 @@
-#ifndef INCLUDE_MATLAB_HPP_
-#define INCLUDE_MATLAB_HPP_
+#ifndef INCLUDE_DEFINITIONS_HPP_
+#define INCLUDE_DEFINITIONS_HPP_
 
+#include<vector>
+#include<utility>
+#include<memory>
+#include<algorithm>
 
-#endif /* INCLUDE_MATLAB_HPP_ */
+#define ILOSC_CECH 4
+#define ILOSC_TYPOW_POL 4
+// 4 jest wartością przykładową
+
+class Cechy{
+public:
+    Cechy() : wektor_cech_(ILOSC_CECH, 0.5f) {};
+    const std::vector<float>& getWektorCech() const { return wektor_cech_; }
+    float* operator[](const int& index) { return &wektor_cech_[index]; }
+    float operator[](const int& index) const { return wektor_cech_[index]; }
+private:
+    std::vector<float> wektor_cech_; 
+    //do zrobienia: dodać przykładowe cechy i zdefiniować wpływ
+};
+
+class Organizm : public Cechy{
+public:
+    Organizm(const std::pair<int, int>& pozycja, const Cechy& cechy) : pozycja_(pozycja), cechy_(cechy), stan_energii_(0.5f){}
+    const std::pair<int, int>& getPozycja() const { return pozycja_; }
+    const Cechy& getCechy() const { return cechy_; }
+    float getStanEnergii() const { return stan_energii_; }
+    Organizm operator+(const Organizm& other) const;
+
+    void updateStanEnergii(float delta) { stan_energii_ = std::max(stan_energii_ + delta , 0.0f); }
+private:
+    std::pair<int, int> pozycja_;
+    Cechy cechy_;
+    float stan_energii_;
+};
+
+class Pole{
+public:
+    Pole() : temporary_variable(0) {}
+    //0 traktujemy jako wartość default
+    const int& getTiletype() const { return temporary_variable; }
+private:
+    int temporary_variable;
+    //do zrobienia: dodać przykładowe pola i zdefiniować koszt
+};
+
+class Plansza : public Pole{
+public:
+    Plansza(const int& szerokosc, const int& wysokosc);
+    const std::vector<std::vector<Pole>>& getPlansza() const { return plansza_; }
+private:
+    std::vector<std::vector<Pole>> plansza_;
+};
+
+class ListaOrganizmow : public std::vector<std::unique_ptr<Organizm>> {
+public:
+    ListaOrganizmow() : std::vector<std::unique_ptr<Organizm>>() {}
+    void dodajOrganizm(std::unique_ptr<Organizm> organizm) { this->push_back(std::move(organizm)); }
+    const std::vector<std::unique_ptr<Organizm>>& getListaOrganizmow() const { return *this; }
+    void krok_symulacji() {
+        //do zrobienia:
+        throw std::logic_error("brak implementacji");
+        
+    }
+private:
+    std::vector<std::unique_ptr<Organizm>> lista_organizmow_;
+};
+
+#endif /* INCLUDE_DEFINITIONS_HPP_ */

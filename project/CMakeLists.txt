@@ -8,6 +8,7 @@ set(SOURCE_FILES
         )
 
 set(SOURCES_FILES_TESTS
+        ./test/test_basictests.cpp
         ./test/test_example.cpp
         )
 
