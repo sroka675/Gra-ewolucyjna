@@ -23,11 +23,11 @@ jobs:
         path: googletest-master
           
     - name: Configure CMake
-      run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+      run: cmake -S project -B build -DCMAKE_BUILD_TYPE=Debug
 
     - name: Build
       # Build your program with the given configuration
       run: cmake --build build --parallel
 
     - name: Test
-      run: .\build\Release\myapp__test.exe
+      run: ctest --test-dir build -C Release --output-on-failure
