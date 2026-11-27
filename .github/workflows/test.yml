@@ -30,4 +30,4 @@ jobs:
       run: cmake --build build --parallel
 
     - name: Test
-      run: .\build\myapp__test.exe
+      run: .\build\myapp__test
