@@ -54,6 +54,9 @@ compile_commands.json
 # GoogleTest
 googletest-master/
 
+#vscode
+.vscode/
+
 # Temporary files
 *.tmp
 *.log
