@@ -30,4 +30,4 @@ jobs:
       run: cmake --build build --parallel
 
     - name: Test
-      run: .\build\Release\myapp__test.exe
+      run: ctest --test-dir build -C Release --output-on-failure
