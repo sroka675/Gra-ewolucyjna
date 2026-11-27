@@ -5,8 +5,8 @@ name: Testsuite
 on:
   push:
     branches: 
-      -main
-      -master
+      - main
+      - master
 
 jobs:
   build:
