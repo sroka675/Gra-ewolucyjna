@@ -41,7 +41,7 @@ jobs:
         run: cmake --build build --config Release --parallel
 
       - name: Run tests
-        run: ctest --test-dir build -C Release --output-on-failure
+        run: .\build\Release\myapp__test.exe
 
       - name: Package executable
         shell: pwsh
