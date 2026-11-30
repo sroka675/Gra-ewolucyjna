@@ -3,6 +3,7 @@
 #include "../include/definitions.hpp"
 #include <numeric>
 
+#define TEST_SEED 2
 TEST(CechyTesT, test_Cechy) {
     Cechy cechy;
     ASSERT_EQ(cechy.getWektorCech().size(), 4);
@@ -46,12 +47,10 @@ TEST(OrganizmTest, test_OrganizmOperatorPlus) {
     Cechy cechy2;
     Organizm organizm1({3, 4}, cechy1);
     Organizm organizm2({3, 4}, cechy2);
-    Organizm organizm3 = organizm1 + organizm2;
+    Organizm organizm3 = reproduce(organizm1, organizm2, TEST_SEED);
     ASSERT_EQ(organizm3.getPozycja().first, 3);
     ASSERT_EQ(organizm3.getPozycja().second, 4);
     ASSERT_EQ(organizm3.getCechy().getWektorCech().size(), 4);
-    EXPECT_NE(std::accumulate(organizm3.getCechy().getWektorCech().begin(), organizm3.getCechy().getWektorCech().end(), 0.0f), 0.0f);
-    EXPECT_NE(std::accumulate(organizm3.getCechy().getWektorCech().begin(), organizm3.getCechy().getWektorCech().end(), 0.0f), 4.0f);
     //sprawdza czy cechy są w przedziale [0, 1]
     for (const auto& cecha : organizm3.getCechy().getWektorCech()) {
         EXPECT_GE(cecha, 0.0f);

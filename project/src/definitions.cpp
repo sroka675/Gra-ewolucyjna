@@ -19,12 +19,28 @@ Plansza::Plansza(const int& szerokosc, const int& wysokosc) {
     }
 }
 
-Organizm Organizm::operator+(const Organizm& other) const {
-    Cechy c = Cechy();
-        for (int i = 0; i < ILOSC_CECH; ++i) {
-            *c[i] = (this->cechy_[i] + other.cechy_[i]) / 2.0f;
-            *c[i] += std::normal_distribution<float>(0.0f, VARIACJA_MUTACJI_GAUSS)(rng);
-            *c[i] = std::max(0.0f, std::min(1.0f, *c[i])); // ograniczenie wartości cech do przedziału [0, 1]
+Cechy AverageCechy(const Cechy& first, const Cechy& second) {
+    Cechy result;
+    for (int i = 0; i < ILOSC_CECH; ++i) {
+        *result[i] = (first[i] + second[i]) / 2.0f;
     }
-    return Organizm(other.pozycja_, c);
+    return result;
+}
+void Cechy::RestrictRange() {
+    for (int i = 0; i < ILOSC_CECH; ++i) {
+        wektor_cech_[i] = std::max(0.0f, std::min(1.0f, wektor_cech_[i]));
+    }
+}
+void Cechy::Mutate(const unsigned int& seed) {
+    std::mt19937 local_rng(seed);
+        for (int i = 0; i < ILOSC_CECH; ++i) {
+            wektor_cech_[i] += std::normal_distribution<float>(0.0f, VARIACJA_MUTACJI_GAUSS)(local_rng);
+        }
+}
+
+Organizm reproduce(const Organizm& first, const Organizm& other, const unsigned int& seed) {
+    Cechy c = AverageCechy(first.getCechy(), other.getCechy());
+    c.Mutate(seed);
+    c.RestrictRange();
+    return Organizm(first.getPozycja(), c);
 }

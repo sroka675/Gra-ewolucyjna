@@ -16,10 +16,14 @@ public:
     const std::vector<float>& getWektorCech() const { return wektor_cech_; }
     float* operator[](const int& index) { return &wektor_cech_[index]; }
     float operator[](const int& index) const { return wektor_cech_[index]; }
+    void RestrictRange();
+    void Mutate(const unsigned int& seed);
+    
 private:
     std::vector<float> wektor_cech_; 
     //do zrobienia: dodać przykładowe cechy i zdefiniować wpływ
 };
+Cechy AverageCechy(const Cechy& first, const Cechy& second);
 
 class Organizm : public Cechy{
 public:
@@ -27,14 +31,13 @@ public:
     const std::pair<int, int>& getPozycja() const { return pozycja_; }
     const Cechy& getCechy() const { return cechy_; }
     float getStanEnergii() const { return stan_energii_; }
-    Organizm operator+(const Organizm& other) const;
-
     void updateStanEnergii(float delta) { stan_energii_ = std::max(stan_energii_ + delta , 0.0f); }
 private:
     std::pair<int, int> pozycja_;
     Cechy cechy_;
     float stan_energii_;
 };
+Organizm reproduce(const Organizm& first, const Organizm& other, const unsigned int& seed);
 
 class Pole{
 public:
