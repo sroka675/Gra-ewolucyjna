@@ -6,18 +6,8 @@
 #include<random>
 #include<ctime>
 
-std::mt19937 rng(static_cast<unsigned int>(std::time(nullptr)));
 #define VARIACJA_MUTACJI_GAUSS 0.01f
 
-Plansza::Plansza(const int& szerokosc, const int& wysokosc) {
-    plansza_.resize(wysokosc);
-    for (int i = 0; i < wysokosc; ++i) {
-        plansza_[i].resize(szerokosc);
-        for (int j = 0; j < szerokosc; ++j) {
-            plansza_[i][j] = Pole();
-        }
-    }
-}
 
 Cechy AverageCechy(const Cechy& first, const Cechy& second) {
     Cechy result;
@@ -38,7 +28,7 @@ void Cechy::Mutate(const unsigned int& seed) {
         }
 }
 
-Organizm reproduce(const Organizm& first, const Organizm& other, const unsigned int& seed) {
+Organizm reproduce(const Organizm& first, const Organizm& other, const unsigned int& seed){
     Cechy c = AverageCechy(first.getCechy(), other.getCechy());
     c.Mutate(seed);
     c.RestrictRange();

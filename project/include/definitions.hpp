@@ -5,6 +5,8 @@
 #include<utility>
 #include<memory>
 #include<algorithm>
+#include<ctime>
+#include<stdexcept>
 
 #define ILOSC_CECH 4
 #define ILOSC_TYPOW_POL 4
@@ -21,7 +23,7 @@ public:
     
 private:
     std::vector<float> wektor_cech_; 
-    //do zrobienia: dodać przykładowe cechy i zdefiniować wpływ
+    //do zrobienia: ustalić przykładowe cechy i zdefiniować wpływ
 };
 Cechy AverageCechy(const Cechy& first, const Cechy& second);
 
@@ -37,21 +39,21 @@ private:
     Cechy cechy_;
     float stan_energii_;
 };
-Organizm reproduce(const Organizm& first, const Organizm& other, const unsigned int& seed);
+Organizm reproduce(const Organizm& first, const Organizm& other, const unsigned int& seed = static_cast<unsigned int>(std::time(nullptr)));
 
 class Pole{
 public:
-    Pole() : temporary_variable(0) {}
+    Pole() : typ(0) {}
     //0 traktujemy jako wartość default
-    const int& getTiletype() const { return temporary_variable; }
+    const int& getTiletype() const { return typ; }
 private:
-    int temporary_variable;
-    //do zrobienia: dodać przykładowe pola i zdefiniować koszt
+    int typ;
+    //do zrobienia: ustalić przykładowe pola i zdefiniować koszt
 };
 
 class Plansza : public Pole{
 public:
-    Plansza(const int& szerokosc, const int& wysokosc);
+    Plansza(const int& szerokosc, const int& wysokosc) : plansza_(wysokosc, std::vector<Pole>(szerokosc)) {}
     const std::vector<std::vector<Pole>>& getPlansza() const { return plansza_; }
 private:
     std::vector<std::vector<Pole>> plansza_;
@@ -70,5 +72,22 @@ public:
 private:
     std::vector<std::unique_ptr<Organizm>> lista_organizmow_;
 };
+
+/*
+float obliczKosztRuchu(const Organizm& organizm, const Pole& pole) {
+    //do zrobienia:
+    throw std::logic_error("brak implementacji");
+}
+
+void decydujDrogę(Organizm& organizm, const Plansza& plansza) {
+    //do zrobienia: wybór algorytmu, wybór typu drogi i implementacja
+    throw std::logic_error("brak implementacji");
+}
+
+void zrobRuch(Organizm& organizm, const Plansza& plansza) {
+    //do zrobienia:
+    throw std::logic_error("brak implementacji");
+}
+*/
 
 #endif /* INCLUDE_DEFINITIONS_HPP_ */
