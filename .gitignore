@@ -1,6 +1,7 @@
 # Prerequisites
 *.d
-
+# workflow files
+*.yml
 # Compiled Object files
 *.slo
 *.lo
