@@ -79,8 +79,15 @@ float obliczKosztRuchu(const Organizm& organizm, const Pole& pole) {
     throw std::logic_error("brak implementacji");
 }
 
+
+//Pomysł:
+//Dijkstra (złożoność) O(rozmiar planszy*log(rozmiar planszy))
+//Można ograniczyć dla każdego przez reinterpretacje rozmiaru planszy jako plansza do której organizm może sie dostać zanim umrze (na podstawiem mintravelcost) (maxdist)
+//O(maxdist*maxdist*log(maxdist*maxdist)) dla niedużych maxdist nie będzie problemem.
+//Zwrot drogi
+
 void decydujDrogę(Organizm& organizm, const Plansza& plansza) {
-    //do zrobienia: wybór algorytmu, wybór typu drogi i implementacja
+    //do zrobienia implementacja
     throw std::logic_error("brak implementacji");
 }
 
