@@ -9,4 +9,5 @@ Podstawowy styl programowania będzie obiektowy.
 __________________________________________________________________________________________________________________________
 Rejestr użycia LLM:
 
-ChatGPT   ||||   utworzenie plików .yml   ||||  Weryfikacja manualna i wprowadzenie korekt
+ChatGPT   ||||   utworzenie plików .yml         ||||  Weryfikacja manualna i wprowadzenie korekt
+ChatGPT   ||||   algorytm bazowy pathfinding    ||||  Weryfikacja manualna, plikiem testowym i wprowadzenie korekt
