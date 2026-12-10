@@ -7,6 +7,7 @@ set(SOURCE_FILES
         ./src/definitions.cpp
         ./src/pathing.cpp
         ./src/controller.cpp
+        ./src/simulation.cpp
         )
 
 set(SOURCES_FILES_TESTS
@@ -14,6 +15,7 @@ set(SOURCES_FILES_TESTS
         ./test/test_example.cpp
         ./test/test_pathingtests.cpp
         ./test/test_controllertests.cpp
+        ./test/test_simulationtests.cpp
         )
 
 include(../SetCommonConfig.cmake)
