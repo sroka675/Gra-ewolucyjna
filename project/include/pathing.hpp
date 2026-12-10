@@ -1,5 +1,5 @@
-#ifndef INCLUDE_DEFINITIONS_HPP_
-#define INCLUDE_DEFINITIONS_HPP_
+#ifndef INCLUDE_PATHING_HPP_
+#define INCLUDE_PATHING_HPP_
 
 
 #include <vector>
@@ -30,7 +30,7 @@ z drobnymi edycjami
 */
 
 //do zrobienia: edycja algorytmu by działał na klasach
-std::vector<int> shortestPath(
+inline std::vector<int> shortestPath(
     const std::vector<std::vector<float>>& G,
     int position_x,
     int position_y,
@@ -181,4 +181,4 @@ std::vector<int> shortestPath(
     return path_xy;
 }
 
-#endif /* INCLUDE_DEFINITIONS_HPP_ */
+#endif /* INCLUDE_PATHING_HPP_ */
