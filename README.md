@@ -14,3 +14,5 @@ ChatGPT   ||||   utworzenie plików .yml         ||||  Weryfikacja manualna i wp
 ChatGPT   ||||   algorytm bazowy pathfinding    ||||  Weryfikacja manualna, plikiem testowym i wprowadzenie korekt
 
 Gemini |||| project/include/controller.hpp, project/src/controller.cpp, project/test/test_controllertests.cpp |||| wygenerowano klasy sterowania organizmem i testy jednostkowe; zweryfikowano kompilację i testy lokalnie
+
+Gemini |||| project/include/simulation.hpp, project/src/simulation.cpp, project/test/test_simulationtests.cpp |||| wygenerowano klase Symulacja laczaca sterowanie, plansze i algorytm genetyczny oraz testy integracyjne; zweryfikowano lokalnie
