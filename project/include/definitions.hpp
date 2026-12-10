@@ -34,6 +34,7 @@ public:
     const Cechy& getCechy() const { return cechy_; }
     float getStanEnergii() const { return stan_energii_; }
     void updateStanEnergii(float delta) { stan_energii_ = std::max(stan_energii_ + delta , 0.0f); }
+    void setPozycja(const std::pair<int, int>& nowa_pozycja) { pozycja_ = nowa_pozycja; }
 private:
     std::pair<int, int> pozycja_;
     Cechy cechy_;
