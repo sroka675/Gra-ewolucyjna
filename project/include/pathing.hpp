@@ -1,15 +1,18 @@
 #ifndef INCLUDE_PATHING_HPP_
 #define INCLUDE_PATHING_HPP_
 
+#include "definitions.hpp"
 
-#include <vector>
-#include <queue>
-#include <limits>
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
+#include <limits>
+#include <queue>
 #include <tuple>
+#include <utility>
+#include <vector>
 
-//LLM: Poniższa funkcja została wygenerowana za pomocą ChatGPT. 
+// LLM: Poniższa funkcja została wygenerowana za pomocą ChatGPT.
 /*
 Prompt:
 ===================================================================================
@@ -29,7 +32,6 @@ implement a shortest path algorithm that returns the path_xy std::vector<int> of
 z drobnymi edycjami
 */
 
-//do zrobienia: edycja algorytmu by działał na klasach
 inline std::vector<int> shortestPath(
     const std::vector<std::vector<float>>& G,
     int position_x,
@@ -75,11 +77,11 @@ inline std::vector<int> shortestPath(
 
     // Allocate only the local search area.
     std::vector<std::vector<float>> dist(
-        width, std::vector<float>(height, INF));
+        static_cast<std::size_t>(width), std::vector<float>(static_cast<std::size_t>(height), INF));
 
     std::vector<std::vector<std::pair<int, int>>> parent(
-        width,
-        std::vector<std::pair<int, int>>(height, {-1, -1}));
+        static_cast<std::size_t>(width),
+        std::vector<std::pair<int, int>>(static_cast<std::size_t>(height), {-1, -1}));
 
     // Priority queue: cost, x, y.
     using Node = std::tuple<float, int, int>;
@@ -90,7 +92,7 @@ inline std::vector<int> shortestPath(
         std::greater<Node>
     > pq;
 
-    dist[position_x - min_x][position_y - min_y] = 0.0f;
+    dist[static_cast<std::size_t>(position_x - min_x)][static_cast<std::size_t>(position_y - min_y)] = 0.0f;
     pq.push({0.0f, position_x, position_y});
 
     // All 8 directions.
@@ -105,8 +107,8 @@ inline std::vector<int> shortestPath(
         auto [cost, x, y] = pq.top();
         pq.pop();
 
-        const int ix = x - min_x;
-        const int iy = y - min_y;
+        const std::size_t ix = static_cast<std::size_t>(x - min_x);
+        const std::size_t iy = static_cast<std::size_t>(y - min_y);
 
         // Skip outdated queue entries.
         if (cost > dist[ix][iy])
@@ -126,10 +128,12 @@ inline std::vector<int> shortestPath(
                 ny < min_y || ny > max_y)
                 continue;
 
-            const int nix = nx - min_x;
-            const int niy = ny - min_y;
+            const std::size_t nix = static_cast<std::size_t>(nx - min_x);
+            const std::size_t niy = static_cast<std::size_t>(ny - min_y);
 
-            const float moveCost = G[x][y] + G[nx][ny];
+            const float moveCost =
+                G[static_cast<std::size_t>(x)][static_cast<std::size_t>(y)] +
+                G[static_cast<std::size_t>(nx)][static_cast<std::size_t>(ny)];
 
             // Dijkstra requires non-negative edge weights.
             if (!std::isfinite(moveCost) || moveCost < 0)
@@ -149,7 +153,7 @@ inline std::vector<int> shortestPath(
 
     // No path found.
     if (!std::isfinite(
-        dist[goal_x - min_x][goal_y - min_y]))
+        dist[static_cast<std::size_t>(goal_x - min_x)][static_cast<std::size_t>(goal_y - min_y)]))
         return {};
 
     // Reconstruct path.
@@ -166,7 +170,7 @@ inline std::vector<int> shortestPath(
         if (x == position_x && y == position_y)
             break;
 
-        auto [px, py] = parent[x - min_x][y - min_y];
+        auto [px, py] = parent[static_cast<std::size_t>(x - min_x)][static_cast<std::size_t>(y - min_y)];
 
         if (px == -1 || py == -1)
             return {};
@@ -179,6 +183,40 @@ inline std::vector<int> shortestPath(
     std::reverse(path_xy.begin(), path_xy.end());
 
     return path_xy;
+}
+
+inline std::vector<std::pair<int, int>> shortestPath(
+    const Plansza& plansza,
+    const Organizm& organizm,
+    int radius,
+    int goal_x,
+    int goal_y)
+{
+    const auto& siatka = plansza.getPlansza();
+    const int wysokosc = plansza.getWysokosc();
+    const int szerokosc = plansza.getSzerokosc();
+    if (wysokosc == 0 || szerokosc == 0) return {};
+
+    std::vector<std::vector<float>> macierz_kosztow(
+        static_cast<std::size_t>(wysokosc),
+        std::vector<float>(static_cast<std::size_t>(szerokosc), 0.0f));
+
+    for (int i = 0; i < wysokosc; ++i) {
+        for (int j = 0; j < szerokosc; ++j) {
+            macierz_kosztow[static_cast<std::size_t>(i)][static_cast<std::size_t>(j)] =
+                obliczKosztRuchu(organizm, siatka[static_cast<std::size_t>(i)][static_cast<std::size_t>(j)]);
+        }
+    }
+
+    const auto [start_x, start_y] = organizm.getPozycja();
+    const std::vector<int> surowa = shortestPath(
+        macierz_kosztow, start_x, start_y, radius, goal_x, goal_y);
+
+    std::vector<std::pair<int, int>> wynik;
+    for (std::size_t i = 0; i + 1 < surowa.size(); i += 2) {
+        wynik.emplace_back(surowa[i + 1], surowa[i]);
+    }
+    return wynik;
 }
 
 #endif /* INCLUDE_PATHING_HPP_ */
