@@ -1,48 +1,41 @@
 #include <gtest/gtest.h>
-#include "simulation.hpp"
+#include "definitions.hpp"
 
-TEST(SimulationTest, OrganizmPoruszaSieIZdobywaEnergieWCelu) {
+TEST(SimulationLogicTest, PopulateGoalsIOganizmTworzyPoprawnaLiczbe) {
     Plansza plansza(5, 5);
-    Symulacja sym(plansza, std::make_unique<StrategiaNajkrotszejDrogi>(5), {1, 1});
+    PopulateGoals(plansza, 3, 10);
 
-    Cechy cechy;
-    sym.dodajOrganizm(std::make_unique<Organizm>(std::make_pair(0, 0), cechy));
+    int cele = 0;
+    for (int i = 0; i < plansza.getWysokosc(); ++i) {
+        for (int j = 0; j < plansza.getSzerokosc(); ++j) {
+            if (plansza.getPole(i, j).isGoal()) ++cele;
+        }
+    }
+    EXPECT_EQ(cele, 3);
 
-    sym.wykonajTure(123);
-
-    ASSERT_EQ(sym.liczbaOrganizmow(), 1U);
-    EXPECT_EQ(sym.getOrganizmy()[0]->getPozycja(), std::make_pair(1, 1));
-    EXPECT_GT(sym.getOrganizmy()[0]->getStanEnergii(), 0.5f);
+    ListaOrganizmow lista;
+    PopulateOrganizm(lista, plansza, 4, 20);
+    EXPECT_EQ(lista.size(), 4U);
 }
 
-TEST(SimulationTest, OrganizmyRozmnazajaSieGdyMajaDuzoEnergii) {
+TEST(SimulationLogicTest, KrokSymulacjiLiczyKrokiRozmnazaIUsuwaStare) {
     Plansza plansza(5, 5);
-    Symulacja sym(plansza, std::make_unique<StrategiaNajkrotszejDrogi>(5), {1, 1});
+    plansza.getPole(4, 4).setGoal(true);
 
+    ListaOrganizmow lista;
     Cechy cechy;
-    auto org1 = std::make_unique<Organizm>(std::make_pair(0, 0), cechy);
-    auto org2 = std::make_unique<Organizm>(std::make_pair(0, 1), cechy);
-    org1->updateStanEnergii(0.5f); // energia = 1.0
-    org2->updateStanEnergii(0.5f); // energia = 1.0
+    lista.dodajOrganizm(std::make_unique<Organizm>(std::make_pair(0, 0), cechy));
+    lista.dodajOrganizm(std::make_unique<Organizm>(std::make_pair(0, 1), cechy));
 
-    sym.dodajOrganizm(std::move(org1));
-    sym.dodajOrganizm(std::move(org2));
+    lista.krok_symulacji(plansza, 2, 3, 42);
+    EXPECT_EQ(lista.getLicznikKrokow(), 1);
+    EXPECT_EQ(lista.size(), 2U);
 
-    sym.wykonajTure(99);
+    lista.krok_symulacji(plansza, 2, 3, 42);
+    EXPECT_EQ(lista.getLicznikKrokow(), 2);
+    EXPECT_EQ(lista.size(), 3U);
 
-    EXPECT_EQ(sym.liczbaOrganizmow(), 3U);
-}
-
-TEST(SimulationTest, MartweOrganizmySaUsuwane) {
-    Plansza plansza(5, 5);
-    Symulacja sym(plansza, std::make_unique<StrategiaNajkrotszejDrogi>(5), {4, 4});
-
-    Cechy cechy;
-    auto martwy = std::make_unique<Organizm>(std::make_pair(0, 0), cechy);
-    martwy->updateStanEnergii(-10.0f); // energia = 0.0
-
-    sym.dodajOrganizm(std::move(martwy));
-    sym.wykonajTure(42);
-
-    EXPECT_EQ(sym.liczbaOrganizmow(), 0U);
+    lista.krok_symulacji(plansza, 2, 3, 42);
+    EXPECT_EQ(lista.getLicznikKrokow(), 3);
+    EXPECT_EQ(lista.size(), 1U);
 }
