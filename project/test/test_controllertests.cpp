@@ -3,12 +3,14 @@
 
 TEST(ControllerTest, OrganizmWykonujePoprawnyKrokWStroneCelu) {
     Plansza plansza(5, 5);
+    plansza.setPoleType({2, 2}, 1);
+    plansza.setCele({Pole(1)});
     Cechy cechy;
     Organizm org({0, 0}, cechy);
     SterownikOrganizmu sterownik(std::make_unique<StrategiaNajkrotszejDrogi>(5));
 
     const float energia_przed = org.getStanEnergii();
-    const bool ruszyl_sie = sterownik.zrobRuch(org, plansza, {2, 2});
+    const bool ruszyl_sie = sterownik.zrobRuch(org, plansza);
 
     EXPECT_TRUE(ruszyl_sie);
     EXPECT_EQ(org.getPozycja(), std::make_pair(1, 1));
@@ -17,13 +19,15 @@ TEST(ControllerTest, OrganizmWykonujePoprawnyKrokWStroneCelu) {
 
 TEST(ControllerTest, BrakRuchuGdyBrakEnergii) {
     Plansza plansza(5, 5);
+    plansza.setPoleType({2, 2}, 1);
+    plansza.setCele({Pole(1)});
     Cechy cechy;
     Organizm org({0, 0}, cechy);
     org.updateStanEnergii(-10.0f);
 
     SterownikOrganizmu sterownik(std::make_unique<StrategiaNajkrotszejDrogi>(5));
 
-    EXPECT_FALSE(sterownik.zrobRuch(org, plansza, {2, 2}));
+    EXPECT_FALSE(sterownik.zrobRuch(org, plansza));
     EXPECT_EQ(org.getPozycja(), std::make_pair(0, 0));
 }
 
@@ -36,5 +40,5 @@ TEST(ControllerTest, RzucaWyjatekDlaBlednychDanych) {
     Organizm org({0, 0}, cechy);
     SterownikOrganizmu sterownik(std::make_unique<StrategiaNajkrotszejDrogi>(5));
 
-    EXPECT_THROW(sterownik.zrobRuch(org, plansza, {10, 10}), std::out_of_range);
+    EXPECT_FALSE(sterownik.zrobRuch(org, plansza));
 }

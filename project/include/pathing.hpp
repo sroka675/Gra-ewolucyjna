@@ -1,6 +1,9 @@
 #ifndef INCLUDE_PATHING_HPP_
 #define INCLUDE_PATHING_HPP_
 
+#include "assureconditions.hpp"
+#include "definitions.hpp"
+#include "movementcosts.hpp"
 
 #include <vector>
 #include <queue>
@@ -9,52 +12,24 @@
 #include <cmath>
 #include <tuple>
 
-//LLM: Poniższa funkcja została wygenerowana za pomocą ChatGPT. 
-/*
-Prompt:
-===================================================================================
-having:
-std::vector<std::vector<float>> G being an N by M array and a graph where the cost of moving between 2 tiles [i][j], [k][l] is only possible if theyre adjacent (all 8) defined as G[i][j]+G[k][l];
-and
-int position_x < n
-int position_y < m
-and
-int radius
-and
-int goal_x < n
-int goal_y < m
-
-implement a shortest path algorithm that returns the path_xy std::vector<int> of steps(0,0 at beginning, then x coordinate then y coordinate, then next step) (or an empty vector if not found) from position to goal (goal has to be in radius)
-==========================================================================
-z drobnymi edycjami
-*/
+//LLM: Poniższa funkcja została wygenerowana za pomocą ChatGPT. I znacznie zedytowana ręcznie
 
 //do zrobienia: edycja algorytmu by działał na klasach
 inline std::vector<int> shortestPath(
-    const std::vector<std::vector<float>>& G,
-    int position_x,
-    int position_y,
-    int radius,
-    int goal_x,
-    int goal_y)
+    const Plansza& plansza,
+    const Organizm& organizm,
+    int radius)
 {
-    const int N = static_cast<int>(G.size());
-    if (N == 0 || radius < 0) return {};
+    const auto& board = plansza.getPlansza();
 
-    const int M = static_cast<int>(G[0].size());
-    if (M == 0) return {};
-
-    // Validate coordinates.
-    if (position_x < 0 || position_x >= N ||
-        position_y < 0 || position_y >= M ||
-        goal_x < 0 || goal_x >= N ||
-        goal_y < 0 || goal_y >= M)
-        return {};
-
-    // Validate grid dimensions.
-    for (const auto& row : G)
-        if (static_cast<int>(row.size()) != M)
-            return {};
+    const int N = static_cast<int>(board.size());
+    const int M = static_cast<int>(board[0].size());
+    const auto& pozycja = organizm.getPozycja();
+    const int position_x = pozycja.first;
+    const int position_y = pozycja.second;
+    const auto cel = plansza.findCel();
+    const int goal_x = cel.first;
+    const int goal_y = cel.second;
 
     // Bounding box around starting position.
     const int min_x = std::max(0, position_x - radius);
@@ -63,13 +38,27 @@ inline std::vector<int> shortestPath(
     const int min_y = std::max(0, position_y - radius);
     const int max_y = std::min(M - 1, position_y + radius);
 
-    // Goal must be inside bounding box.
-    if (goal_x < min_x || goal_x > max_x ||
-        goal_y < min_y || goal_y > max_y)
+    // The local search matrix only contains the bounded region.
+    if (!assureconditions::assurePathingCelWZasiegu(goal_x, goal_y, min_x, max_x, min_y, max_y))
         return {};
 
     const int width = max_x - min_x + 1;
     const int height = max_y - min_y + 1;
+
+    // Generate costs only for the radius-bounded search area.
+    std::vector<std::vector<float>> local_cost(
+        width, std::vector<float>(height, 0.0f));
+
+    static const MovementCosts movement_costs;
+    for (int x = min_x; x <= max_x; ++x) {
+        for (int y = min_y; y <= max_y; ++y) {
+            local_cost[x - min_x][y - min_y] =
+                movement_costs.calculateCost(
+                    organizm.getCechy(),
+                    board[static_cast<std::size_t>(x)]
+                         [static_cast<std::size_t>(y)]);
+        }
+    }
 
     const float INF = std::numeric_limits<float>::infinity();
 
@@ -129,11 +118,9 @@ inline std::vector<int> shortestPath(
             const int nix = nx - min_x;
             const int niy = ny - min_y;
 
-            const float moveCost = G[x][y] + G[nx][ny];
-
-            // Dijkstra requires non-negative edge weights.
-            if (!std::isfinite(moveCost) || moveCost < 0)
-                continue;
+            const float moveCost =
+                local_cost[ix][iy] +
+                local_cost[nix][niy];
 
             const float newCost = cost + moveCost;
 
@@ -148,8 +135,7 @@ inline std::vector<int> shortestPath(
     }
 
     // No path found.
-    if (!std::isfinite(
-        dist[goal_x - min_x][goal_y - min_y]))
+    if (!assureconditions::assurePathingKosztDojscia(dist[goal_x - min_x][goal_y - min_y]))
         return {};
 
     // Reconstruct path.
@@ -175,8 +161,13 @@ inline std::vector<int> shortestPath(
         y = py;
     }
 
-    // Reverse coordinate pairs.
-    std::reverse(path_xy.begin(), path_xy.end());
+    // Reverse the sequence of coordinate pairs without swapping x and y.
+    for (std::size_t left = 0, right = path_xy.size() - 2U;
+         left < right;
+         left += 2U, right -= 2U) {
+        std::swap(path_xy[left], path_xy[right]);
+        std::swap(path_xy[left + 1U], path_xy[right + 1U]);
+    }
 
     return path_xy;
 }

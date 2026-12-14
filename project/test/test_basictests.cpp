@@ -2,6 +2,7 @@
 
 #include "../include/definitions.hpp"
 #include <numeric>
+#include <limits>
 
 #define TEST_SEED 2
 TEST(CechyTesT, test_Cechy) {
@@ -64,4 +65,69 @@ TEST(OrganizmTest, test_OrganizmUpdateStanEnergii) {
     ASSERT_EQ(organizm.getStanEnergii(), 0.8f);
     organizm.updateStanEnergii(-1.0f);
     ASSERT_EQ(organizm.getStanEnergii(), 0.0f); // stan energii nie może być ujemny
+}
+
+TEST(StateInvariantTest, CechaSetterRejectsValuesOutsideValidRange) {
+    Cechy cechy;
+
+    EXPECT_THROW(cechy.setCecha(0, 1.1f), std::invalid_argument);
+    EXPECT_THROW(cechy.setCecha(ILOSC_CECH, 0.5f), std::out_of_range);
+    EXPECT_FLOAT_EQ(cechy[0], 0.5f);
+}
+
+TEST(StateInvariantTest, MovingTraitsDoesNotInvalidateSourceObject) {
+    Cechy source;
+    Cechy moved(std::move(source));
+
+    ASSERT_EQ(source.getWektorCech().size(), static_cast<std::size_t>(ILOSC_CECH));
+    ASSERT_EQ(moved.getWektorCech().size(), static_cast<std::size_t>(ILOSC_CECH));
+    EXPECT_FLOAT_EQ(source[0], 0.5f);
+}
+
+TEST(StateInvariantTest, PoleSetterRejectsInvalidTileTypeWithoutChangingState) {
+    Pole pole(1);
+
+    EXPECT_THROW(pole.setTiletype(ILOSC_TYPOW_POL), std::out_of_range);
+    EXPECT_EQ(pole.getTiletype(), 1);
+}
+
+TEST(StateInvariantTest, PlanszaRejectsGoalsNotPresentOnBoard) {
+    Plansza plansza(3, 3);
+
+    EXPECT_THROW(plansza.setCele({Pole(1)}), std::invalid_argument);
+    EXPECT_TRUE(plansza.getCele().empty());
+}
+
+TEST(StateInvariantTest, PlanszaCannotRemoveItsLastGoalTile) {
+    Plansza plansza(3, 3);
+    plansza.setPoleType({1, 1}, 1);
+    plansza.setCele({Pole(1)});
+
+    EXPECT_THROW(
+        plansza.setPoleType({1, 1}, 0),
+        std::invalid_argument);
+    EXPECT_EQ(
+        plansza.getPlansza()[1][1].getTiletype(),
+        1);
+}
+
+TEST(StateInvariantTest, OrganismPositionSetterRejectsOutOfBoardPosition) {
+    Plansza plansza(3, 3);
+    Cechy cechy;
+    Organizm organizm({0, 0}, cechy);
+
+    EXPECT_THROW(
+        organizm.setPozycja({3, 0}, plansza),
+        std::out_of_range);
+    EXPECT_EQ(organizm.getPozycja(), std::make_pair(0, 0));
+}
+
+TEST(StateInvariantTest, OrganismRejectsNonFiniteEnergyUpdate) {
+    Cechy cechy;
+    Organizm organizm({0, 0}, cechy);
+
+    EXPECT_THROW(
+        organizm.updateStanEnergii(std::numeric_limits<float>::infinity()),
+        std::invalid_argument);
+    EXPECT_FLOAT_EQ(organizm.getStanEnergii(), 0.5f);
 }
