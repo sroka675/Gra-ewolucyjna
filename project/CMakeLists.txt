@@ -26,6 +26,7 @@ set(SOURCES_FILES_TESTS
         ./test/test_boardvariables.cpp
         ./test/test_chosenpath.cpp
         ./test/test_movementcosts.cpp
+        ./test/test_gamestates.cpp
         )
 
 include(../SetCommonConfig.cmake)
