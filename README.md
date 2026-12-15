@@ -18,3 +18,5 @@ Gemini |||| project/include/controller.hpp, project/src/controller.cpp, project/
 Gemini |||| project/include/simulation.hpp, project/src/simulation.cpp, project/test/test_simulationtests.cpp |||| wygenerowano klase Symulacja laczaca sterowanie, plansze i algorytm genetyczny oraz testy integracyjne; zweryfikowano lokalnie
 
 Copilot Fusion |||| Commit 2f19c6a (przebudowa logiki programu, dodanie zapisu do plików i dni w symulacji) |||| weryfikacja plikiem testowym, osobnym agentem AI, poprzez nadzór pracy oraz czytając fragmenty kodu
+
+Gemini |||| project/src/setboard.cpp, project/src/displayresult.cpp, project/test/test_gamestates.cpp |||| pomoc przy inicjalizacji planszy z zachowaniem niezmiennikow, obliczaniu statystyk euklidesowych populacji oraz testach integracyjnych
