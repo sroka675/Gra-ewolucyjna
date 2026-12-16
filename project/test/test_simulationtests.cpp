@@ -8,7 +8,8 @@ TEST(SimulationTest, OrganizmPoruszaSieIZdobywaEnergieWCelu) {
     Symulacja sym(plansza, std::make_unique<StrategiaNajkrotszejDrogi>(5));
 
     Cechy cechy;
-    sym.dodajOrganizm(std::make_unique<Organizm>(std::make_pair(0, 0), cechy));
+    sym.dodajOrganizm(std::make_unique<Organizm>(
+        std::make_pair(0, 0), cechy, plansza));
 
     sym.wykonajTure();
 
@@ -24,8 +25,10 @@ TEST(SimulationTest, OrganizmyRozmnazajaSieGdyMajaDuzoEnergii) {
     Symulacja sym(plansza, std::make_unique<StrategiaNajkrotszejDrogi>(5));
 
     Cechy cechy;
-    auto org1 = std::make_unique<Organizm>(std::make_pair(0, 0), cechy);
-    auto org2 = std::make_unique<Organizm>(std::make_pair(0, 1), cechy);
+    auto org1 = std::make_unique<Organizm>(
+        std::make_pair(0, 0), cechy, plansza);
+    auto org2 = std::make_unique<Organizm>(
+        std::make_pair(0, 1), cechy, plansza);
     org1->updateStanEnergii(0.5f); // energia = 1.0
     org2->updateStanEnergii(0.5f); // energia = 1.0
 
@@ -44,7 +47,8 @@ TEST(SimulationTest, MartweOrganizmySaUsuwane) {
     Symulacja sym(plansza, std::make_unique<StrategiaNajkrotszejDrogi>(5));
 
     Cechy cechy;
-    auto martwy = std::make_unique<Organizm>(std::make_pair(0, 0), cechy);
+    auto martwy = std::make_unique<Organizm>(
+        std::make_pair(0, 0), cechy, plansza);
     martwy->updateStanEnergii(-10.0f); // energia = 0.0
 
     sym.dodajOrganizm(std::move(martwy));
@@ -63,10 +67,12 @@ TEST(SimulationTest, NowyDzienLosowoRozmieszczaOrganizmyNaPolachStartowych) {
     Symulacja sym(plansza, std::make_unique<StrategiaNajkrotszejDrogi>(5));
 
     Cechy cechy;
-    auto pierwszy = std::make_unique<Organizm>(std::make_pair(0, 0), cechy);
+    auto pierwszy = std::make_unique<Organizm>(
+        std::make_pair(0, 0), cechy, plansza);
     pierwszy->setChosenPath({0, 0, 1, 1}, plansza);
     sym.dodajOrganizm(std::move(pierwszy));
-    sym.dodajOrganizm(std::make_unique<Organizm>(std::make_pair(0, 0), cechy));
+    sym.dodajOrganizm(std::make_unique<Organizm>(
+        std::make_pair(0, 0), cechy, plansza));
 
     sym.nowyDzien();
 
@@ -89,7 +95,8 @@ TEST(SimulationTest, NowyDzienAutomatycznieAktywujeSiePoDziesieciuTurach) {
     Symulacja sym(plansza, std::make_unique<StrategiaNajkrotszejDrogi>(5));
 
     Cechy cechy;
-    sym.dodajOrganizm(std::make_unique<Organizm>(std::make_pair(0, 0), cechy));
+    sym.dodajOrganizm(std::make_unique<Organizm>(
+        std::make_pair(0, 0), cechy, plansza));
 
     for (int i = 0; i < ILOSC_TUR_NA_DZIEN - 1; ++i) {
         sym.wykonajTure();
@@ -108,7 +115,8 @@ TEST(SimulationTest, NagrodaZaCelJestPrzyznawanaRazNaDzien) {
     Symulacja sym(plansza, std::make_unique<StrategiaNajkrotszejDrogi>(3));
 
     Cechy cechy;
-    sym.dodajOrganizm(std::make_unique<Organizm>(std::make_pair(0, 0), cechy));
+    sym.dodajOrganizm(std::make_unique<Organizm>(
+        std::make_pair(0, 0), cechy, plansza));
 
     sym.wykonajTure();
     EXPECT_FLOAT_EQ(sym.getOrganizmy()[0]->getStanEnergii(), 1.0f);
@@ -139,7 +147,8 @@ TEST(SimulationTest, RunZwracaTrueGdyPoStagnacjiCechyOsiagajaCel) {
         std::make_unique<StrategiaNajkrotszejDrogi>(3));
 
     Cechy cechy;
-    sym.dodajOrganizm(std::make_unique<Organizm>(std::make_pair(0, 0), cechy));
+    sym.dodajOrganizm(std::make_unique<Organizm>(
+        std::make_pair(0, 0), cechy, plansza));
 
     EXPECT_TRUE(sym.run());
 }
@@ -162,7 +171,8 @@ TEST(SimulationTest, RunZwracaFalseGdyCechyNieOsiagajaCeluPoStagnacji) {
         std::make_unique<StrategiaNajkrotszejDrogi>(3));
 
     Cechy cechy;
-    sym.dodajOrganizm(std::make_unique<Organizm>(std::make_pair(0, 0), cechy));
+    sym.dodajOrganizm(std::make_unique<Organizm>(
+        std::make_pair(0, 0), cechy, plansza));
 
     EXPECT_FALSE(sym.run());
 }
@@ -187,9 +197,11 @@ TEST(SimulationTest, CechyWszystkichOrganizmowMuszaPasowacDoCelow) {
     Cechy niedopasowane;
     niedopasowane.setCecha(0, 1.0f);
     sym.dodajOrganizm(
-        std::make_unique<Organizm>(std::make_pair(0, 0), dopasowane));
+        std::make_unique<Organizm>(
+            std::make_pair(0, 0), dopasowane, plansza));
     sym.dodajOrganizm(
-        std::make_unique<Organizm>(std::make_pair(0, 0), niedopasowane));
+        std::make_unique<Organizm>(
+            std::make_pair(0, 0), niedopasowane, plansza));
 
     EXPECT_FALSE(sym.czyCechyWszystkichOrganizmowBliskieCelowi());
 }

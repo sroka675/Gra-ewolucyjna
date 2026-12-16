@@ -8,7 +8,7 @@ TEST(PathingTest, test_shortestPath) {
     plansza.setPoleType({2, 2}, 1);
     plansza.setCele({Pole(1)});
     Cechy cechy;
-    Organizm organizm({0, 0}, cechy);
+    Organizm organizm({0, 0}, cechy, plansza);
     int radius = 2;
 
     std::vector<int> expected_path = {0, 0, 1, 1, 2, 2};
@@ -27,7 +27,7 @@ TEST(PathingTest, PathKeepsCoordinatePairsForNonOriginStart) {
     plansza.setPoleType({3, 1}, 1);
     plansza.setCele({Pole(1)});
     Cechy cechy;
-    Organizm organizm({1, 2}, cechy);
+    Organizm organizm({1, 2}, cechy, plansza);
 
     const std::vector<int> path = shortestPath(plansza, organizm, 4);
 

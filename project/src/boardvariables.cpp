@@ -161,15 +161,11 @@ void BoardVariables::setPossibleSpawns(
 
 void BoardVariables::setStartCechy(
     const Cechy& startcechy) {
-    assureconditions::assureBoardVariablesCechy(startcechy);
     startcechy_ = startcechy;
 }
 
 void BoardVariables::setEndCechy(
     const std::vector<Cechy>& endcechy) {
-    for (const Cechy& cechy : endcechy) {
-        assureconditions::assureBoardVariablesCechy(cechy);
-    }
     endcechy_ = endcechy;
 }
 

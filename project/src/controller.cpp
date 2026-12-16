@@ -3,7 +3,6 @@
 #include "assureconditions.hpp"
 
 #include <cstddef>
-#include <stdexcept>
 
 StrategiaNajkrotszejDrogi::StrategiaNajkrotszejDrogi(int zasieg_widzenia)
     : zasieg_widzenia_(zasieg_widzenia) {
@@ -93,9 +92,9 @@ bool SterownikOrganizmu::zrobRuch(
     }
 
     const auto& siatka = plansza.getPlansza();
-    assureconditions::assureSterownikPozycjaNaPlanszy(nastepna_poz, plansza);
-    const Pole& pole_docelowe = siatka[static_cast<std::size_t>(nastepna_poz.first)]
-                                      [static_cast<std::size_t>(nastepna_poz.second)];
+    const Pole& pole_docelowe =
+        siatka[static_cast<std::size_t>(nastepna_poz.first)]
+              [static_cast<std::size_t>(nastepna_poz.second)];
 
     const float koszt_ruchu = strategia_->obliczKosztPola(organizm, pole_docelowe);
 

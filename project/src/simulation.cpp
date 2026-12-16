@@ -30,7 +30,6 @@ Symulacja::Symulacja(
 }
 
 void Symulacja::dodajOrganizm(std::unique_ptr<Organizm> organizm) {
-    assureconditions::assureSymulacjaOrganizmNaPlanszy(organizm, plansza_);
     organizmy_.dodajOrganizm(std::move(organizm));
 }
 
@@ -66,7 +65,7 @@ void Symulacja::wykonajTure() {
         Organizm* rodzic1 = gotowi_rodzice[i];
         Organizm* rodzic2 = gotowi_rodzice[i + 1];
 
-        Organizm potomek = reproduce(*rodzic1, *rodzic2);
+        Organizm potomek = reproduce(*rodzic1, *rodzic2, plansza_);
         rodzic1->updateStanEnergii(-KOSZT_ROZMNAZANIA);
         rodzic2->updateStanEnergii(-KOSZT_ROZMNAZANIA);
 

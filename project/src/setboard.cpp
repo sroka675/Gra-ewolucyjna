@@ -1,5 +1,4 @@
 #include "../include/setboard.hpp"
-#include "../include/assureconditions.hpp"
 
 SetBoard::SetBoard(const BoardVariables& board_variables)
     : board_variables_(board_variables),
@@ -38,11 +37,11 @@ std::unique_ptr<Symulacja> SetBoard::utworzSymulacje(int zasieg_widzenia) const 
 
     const auto spawny = plansza_.findPossibleSpawns();
     if (!spawny.empty()) {
-        assureconditions::assureSymulacjaPolaStartowe(true, spawny);
         symulacja->dodajOrganizm(
             std::make_unique<Organizm>(
                 spawny.front(),
-                board_variables_.getStartCechy()));
+                board_variables_.getStartCechy(),
+                plansza_));
     }
 
     return symulacja;

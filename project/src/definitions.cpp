@@ -17,19 +17,21 @@ float Cechy::operator[](const int& index) const {
 
 void Cechy::setCecha(int index, float value) {
     assureconditions::assureCechyIndeks(index, static_cast<int>(wektor_cech_.size()));
-    assureconditions::assureCechyZakres(value);
     wektor_cech_[static_cast<std::size_t>(index)] = value;
+    RestrictRange();
 }
 
 Organizm::Organizm(
     const std::pair<int, int>& pozycja,
-    const Cechy& cechy)
+    const Cechy& cechy,
+    const Plansza& plansza)
     : pozycja_(pozycja),
       cechy_(cechy),
       stan_energii_(0.5f),
       chosenpath_(),
       otrzymalNagrodeZaCelDzisiaj_(false) {
-    assureconditions::assureOrganizmPozycjaNieujemna(pozycja_);
+    assureconditions::assureOrganizmPozycjaNaPlanszy(pozycja_, plansza);
+    cechy_.RestrictRange();
 }
 
 void Organizm::updateStanEnergii(float delta) {
@@ -156,11 +158,15 @@ void Cechy::Mutate(const unsigned int& seed) {
     }
 }
 
-Organizm reproduce(const Organizm& first, const Organizm& other, const unsigned int& seed){
+Organizm reproduce(
+    const Organizm& first,
+    const Organizm& other,
+    const Plansza& plansza,
+    const unsigned int& seed) {
     Cechy c = AverageCechy(first.getCechy(), other.getCechy());
     c.Mutate(seed);
     c.RestrictRange();
-    return Organizm(first.getPozycja(), c);
+    return Organizm(first.getPozycja(), c, plansza);
 }
 
 void ListaOrganizmow::dodajOrganizm(std::unique_ptr<Organizm> organizm) {

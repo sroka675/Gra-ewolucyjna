@@ -15,8 +15,9 @@ TEST(CechyTesT, test_Cechy) {
 }
 
 TEST(OrganizmTest, test_Organizm) {
+    Plansza plansza(3, 2);
     Cechy cechy;
-    Organizm organizm({1, 2}, cechy);
+    Organizm organizm({1, 2}, cechy, plansza);
     ASSERT_EQ(organizm.getPozycja().first, 1);
     ASSERT_EQ(organizm.getPozycja().second, 2);
     ASSERT_EQ(organizm.getCechy().getWektorCech().size(), 4);
@@ -35,8 +36,9 @@ TEST(PlanszaTest, test_Plansza) {
 
 TEST(ListaOrganizmowTest, test_ListaOrganizmow) {
     ListaOrganizmow lista;
+    Plansza plansza(3, 2);
     Cechy cechy;
-    Organizm organizm({1, 2}, cechy);
+    Organizm organizm({1, 2}, cechy, plansza);
     lista.dodajOrganizm(std::make_unique<Organizm>(organizm));
     ASSERT_EQ(lista.getListaOrganizmow().size(), 1);
     ASSERT_EQ(lista.getListaOrganizmow()[0]->getPozycja().first, 1);
@@ -44,11 +46,12 @@ TEST(ListaOrganizmowTest, test_ListaOrganizmow) {
 }
 
 TEST(OrganizmTest, test_OrganizmOperatorPlus) {
+    Plansza plansza(5, 5);
     Cechy cechy1;
     Cechy cechy2;
-    Organizm organizm1({3, 4}, cechy1);
-    Organizm organizm2({3, 4}, cechy2);
-    Organizm organizm3 = reproduce(organizm1, organizm2, TEST_SEED);
+    Organizm organizm1({3, 4}, cechy1, plansza);
+    Organizm organizm2({3, 4}, cechy2, plansza);
+    Organizm organizm3 = reproduce(organizm1, organizm2, plansza, TEST_SEED);
     ASSERT_EQ(organizm3.getPozycja().first, 3);
     ASSERT_EQ(organizm3.getPozycja().second, 4);
     ASSERT_EQ(organizm3.getCechy().getWektorCech().size(), 4);
@@ -59,20 +62,23 @@ TEST(OrganizmTest, test_OrganizmOperatorPlus) {
     }
 }
 TEST(OrganizmTest, test_OrganizmUpdateStanEnergii) {
+    Plansza plansza(7, 7);
     Cechy cechy;
-    Organizm organizm({5, 6}, cechy);
+    Organizm organizm({5, 6}, cechy, plansza);
     organizm.updateStanEnergii(0.3f);
     ASSERT_EQ(organizm.getStanEnergii(), 0.8f);
     organizm.updateStanEnergii(-1.0f);
     ASSERT_EQ(organizm.getStanEnergii(), 0.0f); // stan energii nie może być ujemny
 }
 
-TEST(StateInvariantTest, CechaSetterRejectsValuesOutsideValidRange) {
+TEST(StateInvariantTest, CechaSetterRestrictsValuesOutsideValidRange) {
     Cechy cechy;
 
-    EXPECT_THROW(cechy.setCecha(0, 1.1f), std::invalid_argument);
+    cechy.setCecha(0, 1.1f);
+    EXPECT_FLOAT_EQ(cechy[0], 1.0f);
+    cechy.setCecha(1, -0.1f);
+    EXPECT_FLOAT_EQ(cechy[1], 0.0f);
     EXPECT_THROW(cechy.setCecha(ILOSC_CECH, 0.5f), std::out_of_range);
-    EXPECT_FLOAT_EQ(cechy[0], 0.5f);
 }
 
 TEST(StateInvariantTest, MovingTraitsDoesNotInvalidateSourceObject) {
@@ -114,7 +120,7 @@ TEST(StateInvariantTest, PlanszaCannotRemoveItsLastGoalTile) {
 TEST(StateInvariantTest, OrganismPositionSetterRejectsOutOfBoardPosition) {
     Plansza plansza(3, 3);
     Cechy cechy;
-    Organizm organizm({0, 0}, cechy);
+    Organizm organizm({0, 0}, cechy, plansza);
 
     EXPECT_THROW(
         organizm.setPozycja({3, 0}, plansza),
@@ -122,9 +128,19 @@ TEST(StateInvariantTest, OrganismPositionSetterRejectsOutOfBoardPosition) {
     EXPECT_EQ(organizm.getPozycja(), std::make_pair(0, 0));
 }
 
-TEST(StateInvariantTest, OrganismRejectsNonFiniteEnergyUpdate) {
+TEST(StateInvariantTest, OrganismConstructorRejectsOutOfBoardPosition) {
+    Plansza plansza(3, 3);
     Cechy cechy;
-    Organizm organizm({0, 0}, cechy);
+
+    EXPECT_THROW(
+        Organizm({3, 0}, cechy, plansza),
+        std::out_of_range);
+}
+
+TEST(StateInvariantTest, OrganismRejectsNonFiniteEnergyUpdate) {
+    Plansza plansza(1, 1);
+    Cechy cechy;
+    Organizm organizm({0, 0}, cechy, plansza);
 
     EXPECT_THROW(
         organizm.updateStanEnergii(std::numeric_limits<float>::infinity()),

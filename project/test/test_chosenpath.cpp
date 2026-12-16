@@ -4,16 +4,17 @@
 #include "controller.hpp"
 
 TEST(OrganizmChosenPathTest, StartsWithEmptyChosenPath) {
+    Plansza plansza(1, 1);
     Cechy cechy;
-    Organizm organizm({0, 0}, cechy);
+    Organizm organizm({0, 0}, cechy, plansza);
 
     EXPECT_TRUE(organizm.getChosenPath().empty());
 }
 
 TEST(OrganizmChosenPathTest, StoresAndClearsChosenPath) {
-    Cechy cechy;
-    Organizm organizm({0, 0}, cechy);
     Plansza plansza(3, 3);
+    Cechy cechy;
+    Organizm organizm({0, 0}, cechy, plansza);
 
     organizm.setChosenPath({0, 0, 1, 1, 2, 2}, plansza);
 
@@ -30,7 +31,7 @@ TEST(ControllerChosenPathTest, MovementStoresFullPathInOrganism) {
     plansza.setPoleType({2, 2}, 1);
     plansza.setCele({Pole(1)});
     Cechy cechy;
-    Organizm organizm({0, 0}, cechy);
+    Organizm organizm({0, 0}, cechy, plansza);
     SterownikOrganizmu sterownik(std::make_unique<StrategiaNajkrotszejDrogi>(5));
 
     EXPECT_TRUE(sterownik.zrobRuch(organizm, plansza));

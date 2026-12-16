@@ -39,20 +39,6 @@ void assureCechyIndeks(int index, int size) {
     }
 }
 
-void assureCechyZakres(float value) {
-    if (!std::isfinite(value) || value < 0.0f || value > 1.0f) {
-        throw std::invalid_argument(
-            "Cecha musi byc skonczona i miescic sie w zakresie [0, 1].");
-    }
-}
-
-void assureOrganizmPozycjaNieujemna(
-    const std::pair<int, int>& position) {
-    if (position.first < 0 || position.second < 0) {
-        throw std::out_of_range("Pozycja nie moze miec ujemnych wspolrzednych.");
-    }
-}
-
 void assureOrganizmEnergiaZmiana(float energy, float delta) {
     if (!std::isfinite(delta) || !std::isfinite(energy + delta)) {
         throw std::invalid_argument(
@@ -167,12 +153,6 @@ void assureBoardVariablesPole(const Pole& pole) {
     assurePoleTyp(pole.getTiletype());
 }
 
-void assureBoardVariablesCechy(const Cechy& cechy) {
-    for (float value : cechy.getWektorCech()) {
-        assureCechyZakres(value);
-    }
-}
-
 void assureBoardVariablesWymiary(
     const std::pair<int, int>& dimensions) {
     assurePlanszaWymiary(dimensions.first, dimensions.second);
@@ -265,15 +245,6 @@ void assureSterownikStrategia(const void* pointer) {
     }
 }
 
-void assureSterownikPozycjaNaPlanszy(
-    const std::pair<int, int>& position,
-    const Plansza& plansza) {
-    if (!plansza.containsPosition(position)) {
-        throw std::out_of_range(
-            "Strategia wyznaczyla pozycje poza plansza.");
-    }
-}
-
 bool assureSterownikSciezkaMaKrok(std::size_t path_size) {
     return path_size >= 4U;
 }
@@ -284,16 +255,6 @@ void assureSymulacjaCelNaPlanszy(
     if (!plansza.containsPosition(goal)) {
         throw std::out_of_range(
             "Cel symulacji znajduje sie poza plansza.");
-    }
-}
-
-void assureSymulacjaOrganizmNaPlanszy(
-    const std::unique_ptr<Organizm>& organizm,
-    const Plansza& plansza) {
-    assureListaOrganizmowNieNull(organizm.get());
-    if (!plansza.containsPosition(organizm->getPozycja())) {
-        throw std::out_of_range(
-            "Pozycja organizmu jest poza plansza.");
     }
 }
 

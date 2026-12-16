@@ -5,7 +5,6 @@
 
 #include <cstddef>
 #include <filesystem>
-#include <memory>
 #include <string>
 #include <utility>
 #include <vector>
@@ -13,10 +12,7 @@
 namespace assureconditions {
 
 void assureCechyIndeks(int index, int size);
-void assureCechyZakres(float value);
 
-void assureOrganizmPozycjaNieujemna(
-    const std::pair<int, int>& position);
 void assureOrganizmEnergiaZmiana(float energy, float delta);
 void assureOrganizmPozycjaNaPlanszy(
     const std::pair<int, int>& position,
@@ -50,7 +46,6 @@ void assurePlanszaNieUsuwaOstatniegoCelu(
 void assureListaOrganizmowNieNull(const void* pointer);
 
 void assureBoardVariablesPole(const Pole& pole);
-void assureBoardVariablesCechy(const Cechy& cechy);
 void assureBoardVariablesWymiary(
     const std::pair<int, int>& dimensions);
 void assureBoardVariablesNazwaPliku(
@@ -73,16 +68,10 @@ void assureBoardVariablesOdczyt(bool has_io_error);
 
 void assureStrategiaZasieg(int radius);
 void assureSterownikStrategia(const void* pointer);
-void assureSterownikPozycjaNaPlanszy(
-    const std::pair<int, int>& position,
-    const Plansza& plansza);
 bool assureSterownikSciezkaMaKrok(std::size_t path_size);
 
 void assureSymulacjaCelNaPlanszy(
     const std::pair<int, int>& goal,
-    const Plansza& plansza);
-void assureSymulacjaOrganizmNaPlanszy(
-    const std::unique_ptr<Organizm>& organizm,
     const Plansza& plansza);
 void assureSymulacjaPolaStartowe(
     bool has_organisms,

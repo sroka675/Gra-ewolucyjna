@@ -6,7 +6,7 @@ TEST(ControllerTest, OrganizmWykonujePoprawnyKrokWStroneCelu) {
     plansza.setPoleType({2, 2}, 1);
     plansza.setCele({Pole(1)});
     Cechy cechy;
-    Organizm org({0, 0}, cechy);
+    Organizm org({0, 0}, cechy, plansza);
     SterownikOrganizmu sterownik(std::make_unique<StrategiaNajkrotszejDrogi>(5));
 
     const float energia_przed = org.getStanEnergii();
@@ -22,7 +22,7 @@ TEST(ControllerTest, BrakRuchuGdyBrakEnergii) {
     plansza.setPoleType({2, 2}, 1);
     plansza.setCele({Pole(1)});
     Cechy cechy;
-    Organizm org({0, 0}, cechy);
+    Organizm org({0, 0}, cechy, plansza);
     org.updateStanEnergii(-10.0f);
 
     SterownikOrganizmu sterownik(std::make_unique<StrategiaNajkrotszejDrogi>(5));
@@ -37,7 +37,7 @@ TEST(ControllerTest, RzucaWyjatekDlaBlednychDanych) {
 
     Plansza plansza(3, 3);
     Cechy cechy;
-    Organizm org({0, 0}, cechy);
+    Organizm org({0, 0}, cechy, plansza);
     SterownikOrganizmu sterownik(std::make_unique<StrategiaNajkrotszejDrogi>(5));
 
     EXPECT_FALSE(sterownik.zrobRuch(org, plansza));

@@ -33,7 +33,10 @@ class Plansza;
 
 class Organizm {
 public:
-    Organizm(const std::pair<int, int>& pozycja, const Cechy& cechy);
+    Organizm(
+        const std::pair<int, int>& pozycja,
+        const Cechy& cechy,
+        const Plansza& plansza);
     Organizm(const Organizm&) = default;
     Organizm& operator=(const Organizm&) = delete;
     Organizm& operator=(Organizm&&) = delete;
@@ -61,7 +64,11 @@ private:
     std::vector<int> chosenpath_;
     bool otrzymalNagrodeZaCelDzisiaj_;
 };
-Organizm reproduce(const Organizm& first, const Organizm& other, const unsigned int& seed = static_cast<unsigned int>(std::time(nullptr)));
+Organizm reproduce(
+    const Organizm& first,
+    const Organizm& other,
+    const Plansza& plansza,
+    const unsigned int& seed = static_cast<unsigned int>(std::time(nullptr)));
 
 class Pole{
 public:
