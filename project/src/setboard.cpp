@@ -1,8 +1,6 @@
 #include "../include/setboard.hpp"
 #include "../include/assureconditions.hpp"
 
-#include <cstddef>
-
 SetBoard::SetBoard(const BoardVariables& board_variables)
     : board_variables_(board_variables),
       plansza_(
@@ -39,15 +37,12 @@ std::unique_ptr<Symulacja> SetBoard::utworzSymulacje(int zasieg_widzenia) const 
         std::make_unique<StrategiaNajkrotszejDrogi>(zasieg_widzenia));
 
     const auto spawny = plansza_.findPossibleSpawns();
-    const auto& start_cechy = board_variables_.getStartCechy();
-
-    if (!start_cechy.empty()) {
+    if (!spawny.empty()) {
         assureconditions::assureSymulacjaPolaStartowe(true, spawny);
-        for (std::size_t i = 0; i < start_cechy.size(); ++i) {
-            const auto& pozycja = spawny[i % spawny.size()];
-            symulacja->dodajOrganizm(
-                std::make_unique<Organizm>(pozycja, start_cechy[i]));
-        }
+        symulacja->dodajOrganizm(
+            std::make_unique<Organizm>(
+                spawny.front(),
+                board_variables_.getStartCechy()));
     }
 
     return symulacja;

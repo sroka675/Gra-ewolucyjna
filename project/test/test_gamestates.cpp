@@ -15,7 +15,7 @@ TEST(CreateLevelsTest, PrzechodziPrzezWszystkieKrokiBudowyPoziomu) {
     EXPECT_EQ(creator.getAktualnyKrok(), CreateLevelStep::CECHY_STARTOWE);
 
     Cechy start;
-    creator.ustawCechyStartowe({start});
+    creator.ustawCechyStartowe(start);
     EXPECT_EQ(creator.getAktualnyKrok(), CreateLevelStep::CECHY_KONCOWE);
 
     Cechy end;
@@ -27,19 +27,20 @@ TEST(CreateLevelsTest, PrzechodziPrzezWszystkieKrokiBudowyPoziomu) {
 TEST(SetBoardTest, TworzyPlanszeISymulacjeZOrganizmamiStartowymi) {
     Cechy start;
     Cechy end;
-    BoardVariables level({Pole(1)}, {Pole(2)}, {start, start}, {end}, {5, 5});
+    BoardVariables level({Pole(1)}, {Pole(2)}, start, {end}, {5, 5});
 
     SetBoard board_setup(level);
     auto sym = board_setup.utworzSymulacje(5);
 
     ASSERT_NE(sym, nullptr);
-    EXPECT_EQ(sym->liczbaOrganizmow(), 2U);
+    ASSERT_EQ(sym->liczbaOrganizmow(), 1U);
+    EXPECT_EQ(sym->getOrganizmy()[0]->getCechy()[0], start[0]);
 }
 
 TEST(DisplaySimulationTest, ObslugujeKamerePauzeIReset) {
     Cechy start;
     Cechy end;
-    BoardVariables level({Pole(1)}, {Pole(2)}, {start}, {end}, {4, 4});
+    BoardVariables level({Pole(1)}, {Pole(2)}, start, {end}, {4, 4});
     SetBoard board_setup(level);
 
     DisplaySimulation display(board_setup.utworzSymulacje(4));
@@ -63,7 +64,7 @@ TEST(DisplaySimulationTest, ObslugujeKamerePauzeIReset) {
 TEST(DisplayResultTest, LiczyStatystykiKoncoweIOdlegloscOdCelu) {
     Cechy start;
     Cechy end;
-    BoardVariables level({Pole(1)}, {Pole(2)}, {start}, {end}, {3, 3});
+    BoardVariables level({Pole(1)}, {Pole(2)}, start, {end}, {3, 3});
     SetBoard board_setup(level);
     auto sym = board_setup.utworzSymulacje(3);
 

@@ -15,13 +15,13 @@ public:
     BoardVariables(
         const std::vector<Pole>& cele,
         const std::vector<Pole>& possiblespawns,
-        const std::vector<Cechy>& startcechy,
+        const Cechy& startcechy,
         const std::vector<Cechy>& endcechy,
         const std::pair<int, int>& wielkosc_planszy);
 
     const std::vector<Pole>& getCele() const { return cele_; }
     const std::vector<Pole>& getPossibleSpawns() const { return possiblespawns_; }
-    const std::vector<Cechy>& getStartCechy() const { return startcechy_; }
+    const Cechy& getStartCechy() const { return startcechy_; }
     const std::vector<Cechy>& getEndCechy() const { return endcechy_; }
     const std::pair<int, int>& getWielkoscPlanszy() const {
         return wielkosc_planszy_;
@@ -29,7 +29,7 @@ public:
 
     void setCele(const std::vector<Pole>& cele);
     void setPossibleSpawns(const std::vector<Pole>& possiblespawns);
-    void setStartCechy(const std::vector<Cechy>& startcechy);
+    void setStartCechy(const Cechy& startcechy);
     void setEndCechy(const std::vector<Cechy>& endcechy);
     void setWielkoscPlanszy(const std::pair<int, int>& wielkosc_planszy);
 
@@ -41,7 +41,7 @@ public:
 private:
     std::vector<Pole> cele_;
     std::vector<Pole> possiblespawns_;
-    std::vector<Cechy> startcechy_;
+    Cechy startcechy_;
     std::vector<Cechy> endcechy_;
     std::pair<int, int> wielkosc_planszy_;
 };

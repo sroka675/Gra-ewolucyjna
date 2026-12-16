@@ -50,11 +50,11 @@ TEST(BoardVariablesTest, PossibleSpawnsAreStored) {
 }
 
 TEST(BoardVariablesTest, StartTraitsAreStored) {
-    std::vector<Cechy> startcechy(2);
+    Cechy startcechy;
+    startcechy.setCecha(0, 0.25f);
     BoardVariables board({}, {}, startcechy, {}, {10, 8});
 
-    ASSERT_EQ(board.getStartCechy().size(), 2U);
-    EXPECT_EQ(board.getStartCechy()[0].getWektorCech()[0], 0.5f);
+    EXPECT_EQ(board.getStartCechy().getWektorCech()[0], 0.25f);
 }
 
 TEST(BoardVariablesTest, EndTraitsAreStored) {
@@ -104,9 +104,8 @@ TEST(BoardVariablesTest, SavesLoadsAndDeletesUsingProvidedFilename) {
     EXPECT_EQ(loaded.getCele()[1].getTiletype(), 2);
     ASSERT_EQ(loaded.getPossibleSpawns().size(), 1U);
     EXPECT_EQ(loaded.getPossibleSpawns()[0].getTiletype(), 3);
-    ASSERT_EQ(loaded.getStartCechy().size(), 1U);
-    EXPECT_FLOAT_EQ(loaded.getStartCechy()[0][0], 0.1f);
-    EXPECT_FLOAT_EQ(loaded.getStartCechy()[0][1], 0.2f);
+    EXPECT_FLOAT_EQ(loaded.getStartCechy()[0], 0.1f);
+    EXPECT_FLOAT_EQ(loaded.getStartCechy()[1], 0.2f);
     ASSERT_EQ(loaded.getEndCechy().size(), 1U);
     EXPECT_FLOAT_EQ(loaded.getEndCechy()[0][2], 0.8f);
 
@@ -132,5 +131,24 @@ TEST(BoardVariablesTest, RejectsInvalidFileFormat) {
 
     EXPECT_THROW(
         BoardVariables::wczytajZPliku(file.filename.string() + ".json"),
+        std::runtime_error);
+}
+
+TEST(BoardVariablesTest, RejectsMultipleStartingTraitObjects) {
+    TemporaryFile file;
+    std::filesystem::create_directories("levels");
+    {
+        std::ofstream output(
+            std::filesystem::path("levels") / (file.filename.string() + ".txt"));
+        ASSERT_TRUE(output);
+        output << "BOARD_VARIABLES_V1\n"
+               << "1 1\n"
+               << "CELE 0\n"
+               << "POSSIBLE_SPAWNS 0\n"
+               << "START_CECHY 2\n";
+    }
+
+    EXPECT_THROW(
+        BoardVariables::wczytajZPliku(file.filename),
         std::runtime_error);
 }

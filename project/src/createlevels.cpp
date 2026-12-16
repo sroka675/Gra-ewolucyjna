@@ -25,11 +25,7 @@ void CreateLevels::ustawSpawnyICele(
     krok_ = CreateLevelStep::CECHY_STARTOWE;
 }
 
-void CreateLevels::ustawCechyStartowe(const std::vector<Cechy>& start_cechy) {
-    if (start_cechy.empty()) {
-        throw std::invalid_argument(
-            "Poziom musi zawierac co najmniej jeden wektor cech startowych.");
-    }
+void CreateLevels::ustawCechyStartowe(const Cechy& start_cechy) {
     poziom_.setStartCechy(start_cechy);
     krok_ = CreateLevelStep::CECHY_KONCOWE;
 }

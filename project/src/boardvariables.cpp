@@ -79,6 +79,38 @@ std::vector<Cechy> readCechy(
     return traits;
 }
 
+Cechy readSingleCechy(
+    std::ifstream& input,
+    const char* label) {
+
+    const std::size_t count = readCount(input, label);
+    if (count != 1U) {
+        throw std::runtime_error(
+            "Sekcja START_CECHY musi zawierac dokladnie jeden obiekt Cechy.");
+    }
+
+    Cechy cechy;
+    for (int feature_index = 0; feature_index < ILOSC_CECH; ++feature_index) {
+        float value = 0.0f;
+        const bool read_succeeded = static_cast<bool>(input >> value);
+        assureconditions::assureBoardVariablesOdczytCech(read_succeeded);
+        cechy.setCecha(feature_index, value);
+    }
+    return cechy;
+}
+
+void writeCechy(
+    std::ofstream& output,
+    const char* label,
+    const Cechy& cechy) {
+
+    output << label << " 1\n";
+    for (float value : cechy.getWektorCech()) {
+        output << value << ' ';
+    }
+    output << '\n';
+}
+
 void writeCechy(
     std::ofstream& output,
     const char* label,
@@ -101,7 +133,7 @@ BoardVariables::BoardVariables()
 BoardVariables::BoardVariables(
     const std::vector<Pole>& cele,
     const std::vector<Pole>& possiblespawns,
-    const std::vector<Cechy>& startcechy,
+    const Cechy& startcechy,
     const std::vector<Cechy>& endcechy,
     const std::pair<int, int>& wielkosc_planszy)
     : wielkosc_planszy_(1, 1) {
@@ -128,10 +160,8 @@ void BoardVariables::setPossibleSpawns(
 }
 
 void BoardVariables::setStartCechy(
-    const std::vector<Cechy>& startcechy) {
-    for (const Cechy& cechy : startcechy) {
-        assureconditions::assureBoardVariablesCechy(cechy);
-    }
+    const Cechy& startcechy) {
+    assureconditions::assureBoardVariablesCechy(startcechy);
     startcechy_ = startcechy;
 }
 
@@ -201,7 +231,7 @@ BoardVariables BoardVariables::wczytajZPliku(
     assureconditions::assureBoardVariablesNaglowek(header_read, version, FILE_FORMAT_VERSION);
     std::vector<Pole> goals = readPoles(input, "CELE");
     std::vector<Pole> spawns = readPoles(input, "POSSIBLE_SPAWNS");
-    std::vector<Cechy> start_traits = readCechy(input, "START_CECHY");
+    Cechy start_traits = readSingleCechy(input, "START_CECHY");
     std::vector<Cechy> end_traits = readCechy(input, "END_CECHY");
 
     std::string extra_content;

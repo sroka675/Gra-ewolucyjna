@@ -25,7 +25,7 @@ public:
     void ustawSpawnyICele(
         const std::vector<Pole>& possiblespawns,
         const std::vector<Pole>& cele);
-    void ustawCechyStartowe(const std::vector<Cechy>& start_cechy);
+    void ustawCechyStartowe(const Cechy& start_cechy);
     void ustawCechyKoncowe(const std::vector<Cechy>& end_cechy);
 
     void zapiszPoziom(const std::filesystem::path& nazwa_pliku) const;
