@@ -30,3 +30,20 @@ set(SOURCES_FILES_TESTS
         )
 
 include(../SetCommonConfig.cmake)
+
+find_package(Qt6 COMPONENTS Widgets QUIET)
+
+if(Qt6_FOUND)
+    set(CMAKE_AUTOMOC ON)
+    add_executable(myapp_gui
+        ./src/gui_main.cpp
+        ./src/mainwindow.cpp
+        ./include/mainwindow.hpp
+        ${SOURCE_FILES}
+    )
+    target_include_directories(myapp_gui PRIVATE ./include)
+    target_link_libraries(myapp_gui PRIVATE Qt6::Widgets)
+    message(STATUS "Znaleziono Qt6 - zostanie zbudowany cel myapp_gui.")
+else()
+    message(STATUS "Brak Qt6 - budowanie tylko logiki i testow.")
+endif()
