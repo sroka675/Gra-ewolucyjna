@@ -20,3 +20,5 @@ Gemini |||| project/include/simulation.hpp, project/src/simulation.cpp, project/
 Copilot Fusion |||| Commit 2f19c6a (przebudowa logiki programu, dodanie zapisu do plików i dni w symulacji) |||| weryfikacja plikiem testowym, osobnym agentem AI, poprzez nadzór pracy oraz czytając fragmenty kodu
 
 Gemini |||| project/src/setboard.cpp, project/src/displayresult.cpp, project/test/test_gamestates.cpp |||| pomoc przy inicjalizacji planszy z zachowaniem niezmiennikow, obliczaniu statystyk euklidesowych populacji oraz testach integracyjnych
+
+Gemini |||| project/include/mainwindow.hpp, project/src/mainwindow.cpp |||| implementacja widoku mapy QGraphicsView z pan/zoom oraz maszyny stanow QStackedWidget w Qt6
