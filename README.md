@@ -22,3 +22,5 @@ Copilot Fusion |||| Commit 2f19c6a (przebudowa logiki programu, dodanie zapisu d
 Gemini |||| project/src/setboard.cpp, project/src/displayresult.cpp, project/test/test_gamestates.cpp |||| pomoc przy inicjalizacji planszy z zachowaniem niezmiennikow, obliczaniu statystyk euklidesowych populacji oraz testach integracyjnych
 
 Gemini |||| project/include/mainwindow.hpp, project/src/mainwindow.cpp |||| implementacja widoku mapy QGraphicsView z pan/zoom oraz maszyny stanow QStackedWidget w Qt6
+
+Gemini |||| project/include/mainwindow.hpp, project/src/mainwindow.cpp |||| dodanie listy poziomow w Menu, pol cech w kreatorze oraz interaktywnego edytora kafelkow BoardEditorView
